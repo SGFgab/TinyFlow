@@ -422,7 +422,7 @@
               <span class="text-[10px] font-bold text-slate-400 uppercase">Posicao Horizontal</span>
               <span id="offsetValue" class="font-mono font-bold accent-text">0px</span>
             </div>
-            <input id="offsetSlider" type="range" min="-40" max="40" step="1" value="0" oninput="updateKalimbaScale()" class="w-full" />
+            <input id="offsetSlider" type="range" min="-150" max="150" step="1" value="0" oninput="updateKalimbaScale()" class="w-full" />
           </div>
         </div>
 
@@ -816,16 +816,16 @@
       document.getElementById('widthValue').textContent = `${w}%`;
       document.getElementById('heightValue').textContent = `${h}%`;
       document.getElementById('offsetValue').textContent = `${ox}px`;
-      if (save) localStorage.setItem(STORAGE_CAL, JSON.stringify({ w, h, ox }));
+      if (save) localStorage.setItem((STORAGE_CAL + (innerWidth > innerHeight ? '_l' : '')), JSON.stringify({ w, h, ox }));
       requestAnimationFrame(measureTines);
     }
 
     function loadKalimbaScale() {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_CAL) || 'null');
-      if (!saved) return;
-      document.getElementById('widthSlider').value = saved.w;
-      document.getElementById('heightSlider').value = saved.h;
-      document.getElementById('offsetSlider').value = saved.ox;
+      const saved = JSON.parse(localStorage.getItem((STORAGE_CAL + (innerWidth > innerHeight ? '_l' : ''))) || 'null');
+      const saved2 = saved || { w: 100, h: 100, ox: 0 };
+      document.getElementById('widthSlider').value = saved2.w;
+      document.getElementById('heightSlider').value = saved2.h;
+      document.getElementById('offsetSlider').value = saved2.ox;
       updateKalimbaScale(false);
     }
 

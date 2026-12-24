@@ -106,3 +106,21 @@ window.addEventListener('load', () => {
   document.getElementById('nextNoteBar').insertAdjacentHTML('beforeend', '<select id="sectionSelect" aria-label="Trecho" onchange="setSection(this.value)" class="bg-slate-800 text-white text-xs rounded-lg p-1"></select><button id="btnMic" onclick="toggleMic()" class="bg-slate-800 text-white text-xs rounded-lg px-2 py-1">Microfone</button>');
   if (!localStorage.getItem('tinyflow_intro')) { showIntro(); localStorage.setItem('tinyflow_intro', '1'); }
 });
+
+// Modo deitado
+async function rotateScreen() {
+  const to = innerWidth > innerHeight ? 'portrait' : 'landscape';
+  try {
+    if (!document.fullscreenElement) await document.documentElement.requestFullscreen();
+    await screen.orientation.lock(to);
+  } catch (e) { alert('Este aparelho não deixa o app girar sozinho. Ative a rotação automática e vire o celular.'); }
+}
+window.addEventListener('load', () => {
+  const btn = '<button onclick="rotateScreen()" class="app-card rounded-xl px-3 py-2 text-xs font-bold text-white shrink-0">Girar</button>';
+  document.querySelector('#homeScreen > div').insertAdjacentHTML('beforeend', btn);
+  document.querySelector('[onclick^="toggleDrawer"]').insertAdjacentHTML('beforebegin', btn);
+  let wide = innerWidth > innerHeight;
+  window.addEventListener('resize', () => {
+    if ((innerWidth > innerHeight) !== wide) { wide = !wide; loadKalimbaScale(); }
+  });
+});
