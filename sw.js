@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tinyflow-v5';
+const CACHE_NAME = 'tinyflow-v6';
 const ASSETS = [
   './',
   './index.html',

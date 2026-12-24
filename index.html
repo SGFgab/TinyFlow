@@ -145,8 +145,8 @@
         <span class="text-[10px] font-bold uppercase text-slate-400 shrink-0">Kalimba</span>
         <select id="homeModelSelect" onchange="syncModelSelect(this.value)" class="w-full bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer">
           <option value="10" class="bg-slate-900">10 teclas</option>
-          <option value="17" selected class="bg-slate-900">17 teclas</option>
-          <option value="21" class="bg-slate-900">21 teclas (Fa/Do)</option>
+          <option value="17" class="bg-slate-900">17 teclas</option>
+          <option value="21" selected class="bg-slate-900">21 teclas (Fa/Do)</option>
         </select>
       </div>
       <div class="flex items-center gap-1.5 app-card rounded-full px-3 py-1.5 flex-1">
@@ -237,8 +237,8 @@
           <span class="text-[10px] font-bold uppercase text-slate-400 shrink-0">Kalimba</span>
           <select id="modelSelect" onchange="setKalimbaModel(this.value)" class="w-full bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer">
             <option value="10" class="bg-slate-900">10 teclas</option>
-            <option value="17" selected class="bg-slate-900">17 teclas</option>
-            <option value="21" class="bg-slate-900">21 teclas</option>
+            <option value="17" class="bg-slate-900">17 teclas</option>
+            <option value="21" selected class="bg-slate-900">21 teclas</option>
           </select>
         </div>
         <div class="flex items-center gap-2 app-card rounded-xl px-2.5 py-1.5">
@@ -563,7 +563,7 @@
     const MODEL_LABELS = {
       '10': 'Kalimba 10 teclas • Dó Maior',
       '17': 'Kalimba 17 teclas • Dó Maior',
-      '21': 'Kalimba 21 teclas • Fa/Do'
+      '21': 'Minha Kalimba (21 teclas) • Fa/Do'
     };
 
     const KALIMBA_MODELS = {
@@ -599,27 +599,27 @@
         { num: '3**', note: 'E6', freq: 1318.51, lenPct: 48, side: 'right', marked: false }
       ],
       '21': [
-        { num: '2**', note: 'D6', freq: 1174.66, lenPct: 44, side: 'left', marked: false },
-        { num: '7*', note: 'B5', freq: 987.77, lenPct: 49, side: 'left', marked: false },
-        { num: '5*', note: 'G5', freq: 783.99, lenPct: 54, side: 'left', marked: true },
-        { num: '3*', note: 'E5', freq: 659.25, lenPct: 59, side: 'left', marked: false },
-        { num: '1*', note: 'C5', freq: 523.25, lenPct: 64, side: 'left', marked: false },
-        { num: '6', note: 'A4', freq: 440.00, lenPct: 70, side: 'left', marked: true },
-        { num: '4', note: 'F4', freq: 349.23, lenPct: 76, side: 'left', marked: false },
-        { num: '2', note: 'D4', freq: 293.66, lenPct: 82, side: 'left', marked: false },
-        { num: '7,', note: 'B3', freq: 246.94, lenPct: 88, side: 'left', marked: false },
-        { num: '5,', note: 'G3', freq: 196.00, lenPct: 94, side: 'left', marked: false },
-        { num: '4,', note: 'F3', freq: 174.61, lenPct: 98, side: 'left', marked: true, center: true },
-        { num: '6,', note: 'A3', freq: 220.00, lenPct: 94, side: 'right', marked: false },
-        { num: '1', note: 'C4', freq: 261.63, lenPct: 88, side: 'right', marked: true },
-        { num: '3', note: 'E4', freq: 329.63, lenPct: 82, side: 'right', marked: false },
-        { num: '5', note: 'G4', freq: 392.00, lenPct: 76, side: 'right', marked: false },
-        { num: '7', note: 'B4', freq: 493.88, lenPct: 70, side: 'right', marked: true },
-        { num: '2*', note: 'D5', freq: 587.33, lenPct: 64, side: 'right', marked: false },
-        { num: '4*', note: 'F5', freq: 698.46, lenPct: 59, side: 'right', marked: false },
-        { num: '6*', note: 'A5', freq: 880.00, lenPct: 54, side: 'right', marked: true },
-        { num: '1**', note: 'C6', freq: 1046.50, lenPct: 49, side: 'right', marked: false },
-        { num: '3**', note: 'E6', freq: 1318.51, lenPct: 44, side: 'right', marked: false }
+        { num: 'D••2', note: 'D6', freq: 1174.66, lenPct: 44, side: 'left', marked: false },
+        { num: 'B•7', note: 'B5', freq: 987.77, lenPct: 49, side: 'left', marked: false },
+        { num: 'G•5', note: 'G5', freq: 783.99, lenPct: 54, side: 'left', marked: true },
+        { num: 'E•3', note: 'E5', freq: 659.25, lenPct: 59, side: 'left', marked: false },
+        { num: 'C•1', note: 'C5', freq: 523.25, lenPct: 64, side: 'left', marked: false },
+        { num: 'A6', note: 'A4', freq: 440.00, lenPct: 70, side: 'left', marked: true },
+        { num: 'F4', note: 'F4', freq: 349.23, lenPct: 76, side: 'left', marked: false },
+        { num: 'D2', note: 'D4', freq: 293.66, lenPct: 82, side: 'left', marked: false },
+        { num: 'B•7', note: 'B3', freq: 246.94, lenPct: 88, side: 'left', marked: false },
+        { num: 'G•5', note: 'G3', freq: 196.00, lenPct: 94, side: 'left', marked: false },
+        { num: 'F•4', note: 'F3', freq: 174.61, lenPct: 98, side: 'left', marked: true, center: true },
+        { num: 'A•6', note: 'A3', freq: 220.00, lenPct: 94, side: 'right', marked: false },
+        { num: 'C1', note: 'C4', freq: 261.63, lenPct: 88, side: 'right', marked: true },
+        { num: 'E3', note: 'E4', freq: 329.63, lenPct: 82, side: 'right', marked: false },
+        { num: 'G5', note: 'G4', freq: 392.00, lenPct: 76, side: 'right', marked: false },
+        { num: 'B7', note: 'B4', freq: 493.88, lenPct: 70, side: 'right', marked: true },
+        { num: 'D•2', note: 'D5', freq: 587.33, lenPct: 64, side: 'right', marked: false },
+        { num: 'F•4', note: 'F5', freq: 698.46, lenPct: 59, side: 'right', marked: false },
+        { num: 'A•6', note: 'A5', freq: 880.00, lenPct: 54, side: 'right', marked: true },
+        { num: 'C••1', note: 'C6', freq: 1046.50, lenPct: 49, side: 'right', marked: false },
+        { num: 'E••3', note: 'E6', freq: 1318.51, lenPct: 44, side: 'right', marked: false }
       ]
     };
 
@@ -630,6 +630,9 @@
       "1*": "C5", "2*": "D5", "3*": "E5", "4*": "F5", "5*": "G5", "6*": "A5", "7*": "B5",
       "1''": "C6", "2''": "D6", "3''": "E6",
       "1**": "C6", "2**": "D6", "3**": "E6",
+      "C1": "C4", "D2": "D4", "E3": "E4", "F4": "F4", "G5": "G4", "A6": "A4", "B7": "B4",
+      "C•1": "C5", "D•2": "D5", "E•3": "E5", "F•4": "F5", "G•5": "G5", "A•6": "A5", "B•7": "B5",
+      "C••1": "C6", "D••2": "D6", "E••3": "E6",
       "F3": "F3", "G3": "G3", "A3": "A3", "B3": "B3",
       "C4": "C4", "D4": "D4", "E4": "E4", "F4": "F4", "G4": "G4", "A4": "A4", "B4": "B4",
       "C5": "C5", "D5": "D5", "E5": "E5", "F5": "F5", "G5": "G5", "A5": "A5", "B5": "B5",
@@ -674,7 +677,7 @@
     let customSongs = JSON.parse(localStorage.getItem(STORAGE_CUSTOM) || '[]');
     let allSongs = [...DEFAULT_SONGS, ...customSongs];
 
-    let currentModelKey = localStorage.getItem(STORAGE_MODEL) || '17';
+    let currentModelKey = localStorage.getItem(STORAGE_MODEL) || '21';
     let TINES = [];
     let noteToIdx = {};
     let tineMetrics = [];

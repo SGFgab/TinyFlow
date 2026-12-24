@@ -16,8 +16,8 @@ function showIntro() {
   sheet(`<h2 class="text-lg font-black">Primeiros passos</h2>
   <p>Segure a kalimba com as duas mãos, teclas voltadas para você, apoiando os dedos atrás.</p>
   <p>Toque a ponta das teclas com a unha ou a polpa dos polegares, deslizando para baixo.</p>
-  <p>Cada polegar cuida do seu lado. A tecla do meio é a nota 1 (Dó) e as notas sobem alternando os lados.</p>
-  <p>No app, os números são as notas. Um apóstrofo ou asterisco indica a nota mais aguda.</p>`);
+  <p>Cada polegar cuida do seu lado. Na sua kalimba de 21 teclas, a tecla do meio mais longa é o <b>Fá grave (F•4)</b>, seguida por G•5, A•6 e B•7 antes do Dó central (C1).</p>
+  <p>As etiquetas no app seguem exatamente a gravação das suas lâminas (letra + número e pontinhos de oitava).</p>`);
 }
 function showLessons() {
   const d = done();
