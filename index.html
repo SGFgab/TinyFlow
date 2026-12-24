@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#05070a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <title>TinyFlow — Guia Visual de Kalimba</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-pure: #05070a;
+      --bg-elevated: #0f141c;
+      --bg-card: #111827;
+      --border-col: rgba(148, 163, 184, 0.18);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.16);
+      --thumb-left: #38bdf8;
+      --thumb-right: #fbbf24;
+      --bridge-1: #5c3a21;
+      --bridge-2: #3d2412;
+      --bridge-3: #261509;
+      --deck-bg: #160e08;
+    }
+    [data-theme="cyan"] {
+      --bg-pure: #04080f;
+      --bg-elevated: #0b1422;
+      --bg-card: #0f1b2d;
+      --border-col: rgba(56, 189, 248, 0.22);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --thumb-left: #2dd4bf;
+      --thumb-right: #818cf8;
+      --bridge-1: #1e293b;
+      --bridge-2: #0f172a;
+      --bridge-3: #090d16;
+      --deck-bg: #070c14;
+    }
+    [data-theme="wood"] {
+      --bg-pure: #120b07;
+      --bg-elevated: #1e130c;
+      --bg-card: #281a10;
+      --border-col: rgba(217, 119, 6, 0.25);
+      --accent: #fb923c;
+      --accent-soft: rgba(251, 146, 60, 0.18);
+      --thumb-left: #fcd34d;
+      --thumb-right: #fb7185;
+      --bridge-1: #7c4a21;
+      --bridge-2: #522e12;
+      --bridge-3: #311a08;
+      --deck-bg: #1b1008;
+    }
+    [data-theme="neon"] {
+      --bg-pure: #000000;
+      --bg-elevated: #0a0a0f;
+      --bg-card: #12121a;
+      --border-col: rgba(163, 230, 53, 0.28);
+      --accent: #a3e635;
+      --accent-soft: rgba(163, 230, 53, 0.16);
+      --thumb-left: #22d3ee;
+      --thumb-right: #e879f9;
+      --bridge-1: #1f2937;
+      --bridge-2: #111827;
+      --bridge-3: #030712;
+      --deck-bg: #050508;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+    input, textarea, select { user-select: text; -webkit-user-select: text; }
+    html, body {
+      margin: 0; padding: 0; background-color: var(--bg-pure); color: var(--text-main);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      height: 100dvh; width: 100vw; overflow: hidden;
+    }
+    .app-surface { background-color: var(--bg-elevated); border-color: var(--border-col); }
+    .app-card { background-color: var(--bg-card); border: 1px solid var(--border-col); }
+    .accent-bg { background-color: var(--accent); color: #05070a; }
+    .accent-text { color: var(--accent); }
+    .controls-drawer { transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease; }
+    .controls-drawer.collapsed { transform: translateY(100%); opacity: 0; pointer-events: none; }
+    .kalimba-bridge {
+      background: linear-gradient(180deg, var(--bridge-1) 0%, var(--bridge-2) 48%, var(--bridge-3) 100%);
+      box-shadow: 0 3px 10px rgba(0,0,0,0.8), inset 0 1px 1px rgba(255,220,180,0.25);
+      border-top: 1px solid rgba(255,255,255,0.12);
+      border-bottom: 2px solid #090604;
+    }
+    .kalimba-tine {
+      position: relative;
+      background: linear-gradient(90deg, #94a3b8 0%, #f1f5f9 30%, #cbd5e1 64%, #64748b 100%);
+      border-radius: 0 0 999px 999px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.72), inset 0 -2px 4px rgba(0,0,0,0.38), inset 1px 0 1px rgba(255,255,255,0.6);
+      transition: transform 0.06s ease, filter 0.06s ease, box-shadow 0.08s ease;
+      transform-origin: top center;
+    }
+    .kalimba-tine.marked {
+      background: linear-gradient(90deg, #1e293b 0%, #475569 30%, #334155 65%, #0f172a 100%);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.85), inset 0 -2px 5px rgba(0,0,0,0.6), inset 0 0 0 1px rgba(226,232,240,0.25);
+    }
+    .kalimba-tine.center-tine {
+      background: linear-gradient(90deg, #334155 0%, #64748b 30%, #475569 65%, #1e293b 100%);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.9), inset 0 -2px 5px rgba(0,0,0,0.5), inset 0 0 0 1px var(--accent);
+    }
+    .kalimba-tine.lit {
+      transform: scaleY(1.03) translateY(2px);
+      filter: brightness(1.3);
+      box-shadow: 0 0 22px var(--tine-glow, #38bdf8), inset 0 0 10px var(--tine-glow, #38bdf8);
+    }
+    @keyframes countPop {
+      0% { transform: scale(0.5); opacity: 0; }
+      25% { transform: scale(1.15); opacity: 1; }
+      85% { transform: scale(1); opacity: 1; }
+      100% { transform: scale(1.3); opacity: 0; }
+    }
+    .count-pop { animation: countPop 0.82s ease-out forwards; }
+    @keyframes pulseRec {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.92); }
+    }
+    .rec-dot { animation: pulseRec 1.1s ease-in-out infinite; }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.3); border-radius: 999px; }
+    input[type="range"] { -webkit-appearance: none; appearance: none; background: #1e293b; height: 6px; border-radius: 999px; outline: none; }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; appearance: none; width: 18px; height: 18px; border-radius: 50%;
+      background: var(--accent); border: 2px solid #05070a; box-shadow: 0 0 8px rgba(0,0,0,0.6); cursor: pointer;
+    }
+  .target { outline: 3px solid var(--accent); outline-offset: -3px; }
+  </style>
+  <link rel="stylesheet" href="./tailwind.css">
+</head>
+<body class="relative">
+
+  <!-- TELA 0: INICIAL -->
+  <section id="homeScreen" class="h-full w-full flex flex-col items-center justify-between px-5 py-8 sm:py-12 overflow-y-auto relative" style="background: radial-gradient(circle at 50% 25%, var(--accent-soft) 0%, var(--bg-pure) 65%);">
+    <div class="w-full max-w-md flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5 app-card rounded-full px-3 py-1.5 flex-1">
+        <span class="text-[10px] font-bold uppercase text-slate-400 shrink-0">Kalimba</span>
+        <select id="homeModelSelect" onchange="syncModelSelect(this.value)" class="w-full bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer">
+          <option value="10" class="bg-slate-900">10 teclas</option>
+          <option value="17" selected class="bg-slate-900">17 teclas</option>
+          <option value="21" class="bg-slate-900">21 teclas (Fa/Do)</option>
+        </select>
+      </div>
+      <div class="flex items-center gap-1.5 app-card rounded-full px-3 py-1.5 flex-1">
+        <span class="text-[10px] font-bold uppercase text-slate-400 shrink-0">Tema</span>
+        <select id="homeThemeSelect" onchange="syncThemeSelect(this.value)" class="w-full bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer">
+          <option value="amber" class="bg-slate-900">Escuro Âmbar</option>
+          <option value="cyan" class="bg-slate-900">Escuro Ciano</option>
+          <option value="wood" class="bg-slate-900">Madeira Quente</option>
+          <option value="neon" class="bg-slate-900">Alto Contraste Neon</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="flex flex-col items-center text-center max-w-md w-full my-auto py-6">
+      <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl app-card flex flex-col items-center justify-start pt-4 px-3 shadow-2xl mb-6 relative overflow-hidden" style="border-color: var(--accent);">
+        <div class="w-full h-2 rounded-full kalimba-bridge mb-1"></div>
+        <div class="flex items-start justify-center gap-1 w-full h-14">
+          <div class="w-1.5 h-6 rounded-b-full bg-slate-400"></div>
+          <div class="w-1.5 h-8 rounded-b-full bg-slate-300"></div>
+          <div class="w-1.5 h-10 rounded-b-full" style="background: var(--thumb-left);"></div>
+          <div class="w-2 rounded-b-full accent-bg shadow-lg" style="height: 52px;"></div>
+          <div class="w-1.5 h-10 rounded-b-full" style="background: var(--thumb-right);"></div>
+          <div class="w-1.5 h-8 rounded-b-full bg-slate-300"></div>
+          <div class="w-1.5 h-6 rounded-b-full bg-slate-400"></div>
+        </div>
+      </div>
+
+      <h1 class="text-4xl sm:text-5xl font-black tracking-tight text-white">TinyFlow</h1>
+      <p class="text-sm sm:text-base text-slate-400 mt-2 max-w-xs">
+        Guia visual de kalimba 10, 17 e 21 teclas feito para celular
+      </p>
+
+      <div class="mt-3 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900/80 border border-slate-800 text-[11px] font-bold text-slate-300">
+        <span class="w-2 h-2 rounded-full accent-bg"></span>
+        <span id="homeSongBadge">25 músicas reais</span>
+      </div>
+
+      <button onclick="openMenuFromHome()" class="mt-8 w-full max-w-xs py-4 rounded-2xl accent-bg font-black text-lg tracking-wide shadow-[0_10px_35px_rgba(245,158,11,0.28)] active:scale-[0.98] hover:brightness-110 transition flex items-center justify-center gap-2.5">
+        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        Tocar
+      </button>
+    </div>
+
+    <div class="w-full max-w-md grid grid-cols-3 gap-2">
+      <button onclick="openTunerModal()" class="app-card hover:brightness-110 rounded-2xl py-3 px-2 flex flex-col items-center gap-1.5 transition">
+        <svg class="w-5 h-5 accent-text" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18.5a6.5 6.5 0 100-13 6.5 6.5 0 000 13zM12 8v4l2.5 2.5"/></svg>
+        <span class="text-[11px] font-bold text-slate-200">Afinador</span>
+      </button>
+      <button onclick="openRecorderModal()" class="app-card hover:brightness-110 rounded-2xl py-3 px-2 flex flex-col items-center gap-1.5 transition">
+        <svg class="w-5 h-5 text-rose-400" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/></svg>
+        <span class="text-[11px] font-bold text-slate-200">Gravador</span>
+      </button>
+      <button onclick="openTabModal()" class="app-card hover:brightness-110 rounded-2xl py-3 px-2 flex flex-col items-center gap-1.5 transition">
+        <svg class="w-5 h-5 accent-text" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        <span class="text-[11px] font-bold text-slate-200">Importar</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- TELA 1: BIBLIOTECA -->
+  <section id="menuScreen" class="hidden h-full w-full flex flex-col overflow-hidden">
+    <header class="shrink-0 app-surface border-b px-3 sm:px-5 py-3 flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <button onclick="backToHome()" class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-100 border border-slate-700 shrink-0 transition" title="Voltar">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+          </button>
+          <div class="min-w-0">
+            <h1 class="text-base sm:text-lg font-black tracking-tight leading-none truncate">Biblioteca TinyFlow</h1>
+            <p class="text-[11px] text-slate-400 leading-tight mt-0.5 truncate" id="modelSubtitle">Kalimba 17 teclas • Dó Maior</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button onclick="openTunerModal()" class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-100 border border-slate-700" title="Afinador">
+            <svg class="w-4 h-4 accent-text" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18.5a6.5 6.5 0 100-13 6.5 6.5 0 000 13zM12 8v4l2.5 2.5"/></svg>
+          </button>
+          <button onclick="openRecorderModal()" class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-100 border border-slate-700" title="Gravador">
+            <svg class="w-4 h-4 text-rose-400" fill="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/></svg>
+          </button>
+          <button onclick="openTabModal()" class="p-2 rounded-xl accent-bg font-extrabold" title="Importar Tablatura">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2">
+        <div class="flex items-center gap-2 app-card rounded-xl px-2.5 py-1.5">
+          <span class="text-[10px] font-bold uppercase text-slate-400 shrink-0">Kalimba</span>
+          <select id="modelSelect" onchange="setKalimbaModel(this.value)" class="w-full bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer">
+            <option value="10" class="bg-slate-900">10 teclas</option>
+            <option value="17" selected class="bg-slate-900">17 teclas</option>
+            <option value="21" class="bg-slate-900">21 teclas</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-2 app-card rounded-xl px-2.5 py-1.5">
+          <span class="text-[10px] font-bold uppercase text-slate-400 shrink-0">Tema</span>
+          <select id="themeSelect" onchange="setTheme(this.value)" class="w-full bg-transparent text-xs font-bold text-white focus:outline-none cursor-pointer">
+            <option value="amber" class="bg-slate-900">Escuro Âmbar</option>
+            <option value="cyan" class="bg-slate-900">Escuro Ciano</option>
+            <option value="wood" class="bg-slate-900">Madeira Quente</option>
+            <option value="neon" class="bg-slate-900">Neon</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="relative">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+        </svg>
+        <input id="searchInput" type="search" oninput="renderSongLibrary()" placeholder="Buscar música ou artista..." class="w-full bg-[#090d12] border border-slate-700/80 rounded-xl pl-9 pr-3 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+      </div>
+
+      <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+        <button data-origin="todas" onclick="setOriginFilter('todas')" class="origin-tab shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold accent-bg transition">Todas</button>
+        <button data-origin="nacional" onclick="setOriginFilter('nacional')" class="origin-tab shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-slate-800/80 text-slate-300 border border-slate-700 transition">BR Nacional</button>
+        <button data-origin="internacional" onclick="setOriginFilter('internacional')" class="origin-tab shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-slate-800/80 text-slate-300 border border-slate-700 transition">INTL</button>
+        <button data-origin="favoritas" onclick="setOriginFilter('favoritas')" class="origin-tab shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-slate-800/80 text-slate-300 border border-slate-700 transition">Favoritas</button>
+      </div>
+    </header>
+
+    <main class="flex-1 overflow-y-auto px-3 sm:px-5 py-3">
+      <div class="flex items-center justify-between text-[11px] text-slate-400 mb-2 px-1">
+        <span id="songCountLabel">0 músicas</span>
+        <div class="flex items-center gap-3">
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--thumb-left)"></span>Esq.</span>
+          <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full" style="background: var(--thumb-right)"></span>Dir.</span>
+        </div>
+      </div>
+      <div id="songList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2.5 pb-6"></div>
+    </main>
+  </section>
+
+  <!-- TELA 2: GUIA VISUAL -->
+  <section id="guideScreen" class="hidden h-full w-full flex flex-col relative overflow-hidden">
+    <header class="shrink-0 z-30 flex items-center justify-between gap-2 px-2.5 py-2 app-surface border-b">
+      <div class="flex items-center gap-2 min-w-0">
+        <button onclick="backToMenu()" class="p-2 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-slate-100 border border-slate-700 shrink-0 transition" title="Voltar">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <div class="min-w-0">
+          <h2 id="activeSongTitle" class="text-sm font-extrabold text-white leading-none truncate">Musica</h2>
+          <div class="flex items-center gap-1.5 mt-0.5 text-[10px] text-slate-400">
+            <span id="activeSongDiff" class="font-bold">Facil</span>
+            <span>•</span>
+            <span id="activeSongMeta">92 BPM</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btnRepeatToggle" onclick="toggleRepeatSong()" class="p-2 rounded-xl bg-slate-800/80 text-slate-300 border border-slate-700/70 transition" title="Repetir musica">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 1l4 4-4 4M3 11V9a4 4 0 014-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 01-4 4H3"/>
+          </svg>
+        </button>
+        <button onclick="restartSong()" class="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700/70 transition" title="Reiniciar">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+        </button>
+        <button id="btnPlayPause" onclick="togglePlay()" class="px-3 py-2 rounded-xl accent-bg font-extrabold text-xs flex items-center gap-1 shadow-lg transition">
+          <svg id="playIcon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <span id="playText">Tocar</span>
+        </button>
+        <button onclick="toggleDrawer()" class="p-2 rounded-xl bg-slate-800/80 hover:bg-slate-700 accent-text border border-slate-700/70 transition" title="Ajustes">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="relative w-full h-1.5 bg-slate-900 shrink-0 z-30">
+      <div id="loopRegionBar" class="hidden absolute top-0 bottom-0 bg-amber-400/40"></div>
+      <div id="progressBar" class="h-full w-0 transition-[width] duration-75" style="background: linear-gradient(90deg, var(--thumb-left), var(--accent), var(--thumb-right))"></div>
+    </div>
+
+    <main id="stage" class="relative flex-1 w-full overflow-hidden" style="background-color: var(--bg-pure)">
+      <canvas id="guideCanvas" class="w-full h-full block"></canvas>
+
+      <div id="countdownOverlay" class="hidden fixed inset-0 pointer-events-none flex items-center justify-center z-40">
+        <div id="countdownNumber" class="text-8xl sm:text-9xl font-black accent-text drop-shadow-[0_0_40px_rgba(255,255,255,0.45)]">3</div>
+      </div>
+
+      <div id="songEndOverlay" class="hidden absolute inset-0 z-30 bg-black/65 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="app-surface border rounded-3xl p-5 max-w-xs w-full text-center shadow-2xl flex flex-col gap-3">
+          <div class="text-lg font-black text-white">Musica concluida</div>
+          <p id="songEndSubtitle" class="text-xs text-slate-400"></p>
+          <button onclick="repeatCurrentSongNow()" class="w-full py-3 rounded-xl accent-bg font-extrabold text-sm">Repetir agora</button>
+          <button onclick="playNextSong()" class="w-full py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-sm">Proxima musica</button>
+          <button onclick="backToMenu()" class="text-xs text-slate-400 hover:text-white mt-1">Voltar para biblioteca</button>
+        </div>
+      </div>
+
+      <div id="stepHintBanner" class="hidden absolute top-3 left-1/2 -translate-x-1/2 px-4 py-1.5 rounded-full bg-slate-900/95 border border-slate-600 text-slate-100 text-xs font-bold shadow-lg pointer-events-none z-20 whitespace-nowrap">
+        Toque a tecla contornada, ou a tela para ouvir e avançar
+      </div>
+      <div id="stepTapZone" onclick="advanceStep()" class="hidden absolute inset-0 z-10 cursor-pointer"></div>
+    </main>
+
+    <!-- Barra de Proxima Nota -->
+    <div id="nextNoteBar" class="shrink-0 z-20 flex items-center justify-center gap-3 py-1.5 px-3 border-t border-slate-800/80" style="background-color: var(--bg-elevated);">
+      <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Proxima</span>
+      <span id="nextNoteValue" class="text-lg font-black accent-text leading-none min-w-[44px] text-center">--</span>
+      <span id="nextNoteThumb" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">-</span>
+    </div>
+
+    <!-- Deck Kalimba (Mobile-first com calibracao) -->
+    <footer id="kalimbaDeck" class="shrink-0 z-20 relative pb-2 shadow-[0_-6px_24px_rgba(0,0,0,0.88)] overflow-hidden" style="background-color: var(--deck-bg)">
+      <div class="kalimba-bridge w-full h-2.5"></div>
+      <div id="tineBarWrapper" class="w-full flex justify-center overflow-hidden">
+        <div id="tineBar" class="flex items-start justify-between px-1 sm:px-2 gap-[3px] sm:gap-[6px]" style="width: 100%; height: clamp(98px, 16dvh, 145px);"></div>
+      </div>
+    </footer>
+
+    <!-- Drawer Ajustes -->
+    <section id="controlsDrawer" class="controls-drawer collapsed fixed bottom-0 left-0 right-0 z-50 app-surface border-t rounded-t-3xl shadow-2xl px-4 pt-3 pb-6 max-h-[84dvh] overflow-y-auto">
+      <div class="w-10 h-1.5 bg-slate-700 rounded-full mx-auto mb-3 cursor-pointer" onclick="toggleDrawer(false)"></div>
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="text-sm font-extrabold uppercase tracking-wide">Ajustes e Calibracao</h3>
+        <button onclick="toggleDrawer(false)" class="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+        <div class="bg-[#090d12] p-3 rounded-2xl border border-slate-800">
+          <div class="text-[10px] font-bold text-slate-400 uppercase mb-2">Modo</div>
+          <div class="grid grid-cols-2 gap-1.5 bg-slate-900 p-1 rounded-xl">
+            <button id="btnModeScroll" onclick="setGuideMode('scroll')" class="py-2 rounded-lg font-bold accent-bg">Rolar</button>
+            <button id="btnModeStep" onclick="setGuideMode('step')" class="py-2 rounded-lg font-bold text-slate-300">Treino</button>
+          </div>
+        </div>
+
+        <div class="bg-[#090d12] p-3 rounded-2xl border border-slate-800">
+          <div class="text-[10px] font-bold text-slate-400 uppercase mb-2">Notacao</div>
+          <div class="grid grid-cols-3 gap-1 bg-slate-900 p-1 rounded-xl">
+            <button id="btnLabelNum" onclick="setLabelMode('num')" class="py-2 rounded-lg font-bold accent-bg">Num</button>
+            <button id="btnLabelLetter" onclick="setLabelMode('letter')" class="py-2 rounded-lg font-bold text-slate-300">Letra</button>
+            <button id="btnLabelBoth" onclick="setLabelMode('both')" class="py-2 rounded-lg font-bold text-slate-300">Ambos</button>
+          </div>
+        </div>
+
+        <div class="bg-[#090d12] p-3 rounded-2xl border border-slate-800">
+          <div class="text-[10px] font-bold text-slate-400 uppercase mb-2">Velocidade</div>
+          <div class="grid grid-cols-5 gap-1 bg-slate-900 p-1 rounded-xl">
+            <button data-speed="0.5" onclick="setSpeed(0.5)" class="speed-btn py-2 rounded-lg font-bold text-slate-300">0.5x</button>
+            <button data-speed="0.75" onclick="setSpeed(0.75)" class="speed-btn py-2 rounded-lg font-bold text-slate-300">0.75x</button>
+            <button data-speed="1" onclick="setSpeed(1)" class="speed-btn py-2 rounded-lg font-bold accent-bg">1x</button>
+            <button data-speed="1.25" onclick="setSpeed(1.25)" class="speed-btn py-2 rounded-lg font-bold text-slate-300">1.25x</button>
+            <button data-speed="1.5" onclick="setSpeed(1.5)" class="speed-btn py-2 rounded-lg font-bold text-slate-300">1.5x</button>
+          </div>
+        </div>
+
+        <!-- Calibracao Real das Laminas -->
+        <div class="bg-[#090d12] p-3 rounded-2xl border border-slate-800 flex flex-col justify-center gap-3">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[10px] font-bold text-slate-400 uppercase">Largura das Laminas</span>
+              <span id="widthValue" class="font-mono font-bold accent-text">100%</span>
+            </div>
+            <input id="widthSlider" type="range" min="50" max="100" step="1" value="100" oninput="updateKalimbaScale()" class="w-full" />
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[10px] font-bold text-slate-400 uppercase">Altura das Laminas</span>
+              <span id="heightValue" class="font-mono font-bold accent-text">100%</span>
+            </div>
+            <input id="heightSlider" type="range" min="70" max="140" step="5" value="100" oninput="updateKalimbaScale()" class="w-full" />
+          </div>
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[10px] font-bold text-slate-400 uppercase">Posicao Horizontal</span>
+              <span id="offsetValue" class="font-mono font-bold accent-text">0px</span>
+            </div>
+            <input id="offsetSlider" type="range" min="-40" max="40" step="1" value="0" oninput="updateKalimbaScale()" class="w-full" />
+          </div>
+        </div>
+
+        <div class="bg-[#090d12] p-3 rounded-2xl border border-slate-800 flex flex-col justify-center gap-2">
+          <label class="flex items-center justify-between cursor-pointer">
+            <span class="font-bold text-slate-100">Repetir musica</span>
+            <input id="toggleRepeat" type="checkbox" onchange="setRepeatSong(this.checked)" class="w-4 h-4 accent-amber-400 rounded" />
+          </label>
+          <label class="flex items-center justify-between cursor-pointer">
+            <span class="font-bold text-slate-100">Audio-guia</span>
+            <input id="toggleMelody" type="checkbox" checked onchange="audioGuide = this.checked" class="w-4 h-4 accent-amber-400 rounded" />
+          </label>
+          <label class="flex items-center justify-between cursor-pointer">
+            <span class="font-bold text-slate-100">Metronomo</span>
+            <input id="toggleMetronome" type="checkbox" onchange="metronomeEnabled = this.checked" class="w-4 h-4 accent-amber-400 rounded" />
+          </label>
+          <label class="flex items-center justify-between cursor-pointer">
+            <span class="font-bold text-slate-100">Contagem 3-2-1</span>
+            <input id="toggleCountdown" type="checkbox" checked onchange="useCountdown = this.checked" class="w-4 h-4 accent-amber-400 rounded" />
+          </label>
+        </div>
+
+        <div class="bg-[#090d12] p-3 rounded-2xl border border-slate-800 flex flex-col justify-center gap-3">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[10px] font-bold text-slate-400 uppercase">Antecedencia Visual</span>
+              <span id="zoomValue" class="font-mono font-bold accent-text">Medio</span>
+            </div>
+            <input id="zoomSlider" type="range" min="1.8" max="4.2" step="0.2" value="2.8" oninput="updateLookahead(this.value)" class="w-full" />
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button onclick="setLoopPoint('A')" class="py-1.5 rounded-lg bg-slate-800 font-bold text-slate-100 border border-slate-700">Marcar A</button>
+            <button onclick="setLoopPoint('B')" class="py-1.5 rounded-lg bg-slate-800 font-bold text-slate-100 border border-slate-700">Marcar B</button>
+            <button onclick="clearLoop()" class="py-1.5 rounded-lg bg-slate-800 font-bold text-rose-300 border border-slate-700">Limpar</button>
+          </div>
+          <div id="loopStatus" class="text-[10px] font-bold accent-text text-center">Loop A-B desativado</div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- MODAL AFINADOR -->
+  <div id="tunerModal" class="hidden fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="app-surface border rounded-3xl max-w-sm w-full p-5 shadow-2xl flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-black">Afinador</h2>
+          <p class="text-[11px] text-slate-400">Toque uma lamina perto do microfone</p>
+        </div>
+        <button onclick="closeTunerModal()" class="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="bg-[#090d12] border border-slate-800 rounded-2xl p-5 text-center flex flex-col items-center gap-2">
+        <div id="tunerNote" class="text-6xl font-black text-slate-300 leading-none">--</div>
+        <div id="tunerFreq" class="text-sm font-mono text-slate-400">0.0 Hz</div>
+        <div class="w-full h-3 bg-slate-800 rounded-full relative mt-2 overflow-hidden">
+          <div class="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-1 bg-emerald-400 z-10"></div>
+          <div id="tunerIndicator" class="absolute top-0 bottom-0 w-4 rounded-full bg-slate-400 transition-all duration-100" style="left: calc(50% - 8px);"></div>
+        </div>
+        <div id="tunerStatus" class="text-xs font-bold text-slate-300 mt-1">Microfone desligado</div>
+      </div>
+      <button id="btnTunerToggle" onclick="toggleTuner()" class="w-full py-3 rounded-xl accent-bg font-extrabold text-sm">Iniciar Microfone</button>
+    </div>
+  </div>
+
+  <!-- MODAL GRAVADOR -->
+  <div id="recorderModal" class="hidden fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="app-surface border rounded-3xl max-w-sm w-full p-5 shadow-2xl flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-black">Gravador de Audio</h2>
+        <button onclick="closeRecorderModal()" class="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="bg-[#090d12] border border-slate-800 rounded-2xl p-5 flex flex-col items-center gap-3">
+        <div class="flex items-center gap-2">
+          <span id="recDot" class="hidden w-3 h-3 rounded-full bg-rose-500 rec-dot"></span>
+          <span id="recTimer" class="text-3xl font-mono font-black tracking-wider">00:00</span>
+        </div>
+        <div id="recStatus" class="text-xs text-slate-400 font-semibold">Pronto para gravar</div>
+        <button id="btnRecToggle" onclick="toggleRecording()" class="w-full py-3 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-extrabold text-sm">Gravar Audio</button>
+      </div>
+      <div id="recPlaybackBox" class="hidden bg-[#090d12] border border-slate-800 rounded-2xl p-3 flex flex-col gap-2.5">
+        <audio id="recAudioPlayer" controls class="w-full h-10"></audio>
+        <a id="recDownloadBtn" download="tinyflow-gravacao.webm" class="w-full text-center py-2.5 rounded-xl accent-bg font-extrabold text-xs">Baixar Gravacao (.webm)</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL IMPORTAR TABLATURA -->
+  <div id="tabModal" class="hidden fixed inset-0 z-[70] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="app-surface border rounded-3xl max-w-lg w-full p-5 shadow-2xl flex flex-col gap-3 max-h-[90dvh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-black">Importar Tablatura</h2>
+        <button onclick="closeTabModal()" class="p-1.5 rounded-lg bg-slate-800 text-slate-300 hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="bg-[#090d12] border border-slate-800 rounded-2xl p-3 text-[11px] text-slate-300 grid grid-cols-2 gap-1">
+        <div><code class="accent-text font-bold">1 a 7</code> = central</div>
+        <div><code class="accent-text font-bold">1' / 1*</code> = 1 oitava acima</div>
+        <div><code class="accent-text font-bold">1:2</code> = nota de 2 tempos</div>
+        <div><code class="accent-text font-bold">(1 3 5)</code> = acorde • <code class="accent-text font-bold">-</code> = pausa</div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <input id="impTitle" type="text" placeholder="Titulo" class="w-full bg-[#090d12] border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none" />
+        <input id="impArtist" type="text" placeholder="Artista" class="w-full bg-[#090d12] border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none" />
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <select id="impOrigin" class="w-full bg-[#090d12] border border-slate-700 rounded-xl px-2 py-2 text-xs text-white focus:outline-none">
+          <option value="nacional">Nacional</option>
+          <option value="internacional">Internacional</option>
+        </select>
+        <select id="impDiff" class="w-full bg-[#090d12] border border-slate-700 rounded-xl px-2 py-2 text-xs text-white focus:outline-none">
+          <option value="Facil">Facil</option>
+          <option value="Media">Media</option>
+          <option value="Dificil">Dificil</option>
+        </select>
+        <input id="impBpm" type="number" min="40" max="220" value="96" class="w-full bg-[#090d12] border border-slate-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none" />
+      </div>
+      <textarea id="impTab" rows="3" placeholder="1:1 1:1 5:1 5:1 6:1 6:1 5:2" class="w-full bg-[#090d12] border border-slate-700 rounded-xl p-2.5 text-sm font-mono text-white focus:outline-none">1:1 1:1 5:1 5:1 6:1 6:1 5:2 4:1 4:1 3:1 3:1 2:1 2:1 1:2</textarea>
+      <div id="impError" class="hidden text-xs font-bold text-rose-400"></div>
+      <div class="flex justify-end gap-2">
+        <button onclick="closeTabModal()" class="px-4 py-2 rounded-xl bg-slate-800 text-xs font-bold text-slate-200">Cancelar</button>
+        <button onclick="importCustomTab()" class="px-5 py-2 rounded-xl accent-bg text-xs font-extrabold">Salvar e Abrir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BANNER DE ATUALIZACAO PWA -->
+  <div id="updateBanner" class="hidden fixed bottom-4 left-4 right-4 z-[90] app-card rounded-2xl p-3 shadow-2xl flex items-center justify-between gap-3" style="border-color: var(--accent);">
+    <span class="text-xs font-bold text-white">Nova versao do TinyFlow disponivel!</span>
+    <button id="btnApplyUpdate" class="px-3 py-1.5 rounded-xl accent-bg text-xs font-extrabold shrink-0">Atualizar</button>
+  </div>
+
+  <script>
+    const MODEL_LABELS = {
+      '10': 'Kalimba 10 teclas • Dó Maior',
+      '17': 'Kalimba 17 teclas • Dó Maior',
+      '21': 'Kalimba 21 teclas • Fa/Do'
+    };
+
+    const KALIMBA_MODELS = {
+      '10': [
+        { num: '2*', note: 'D5', freq: 587.33, lenPct: 60, side: 'left', marked: false },
+        { num: '7', note: 'B4', freq: 493.88, lenPct: 68, side: 'left', marked: true },
+        { num: '5', note: 'G4', freq: 392.00, lenPct: 76, side: 'left', marked: false },
+        { num: '3', note: 'E4', freq: 329.63, lenPct: 84, side: 'left', marked: false },
+        { num: '1', note: 'C4', freq: 261.63, lenPct: 96, side: 'left', marked: true, center: true },
+        { num: '2', note: 'D4', freq: 293.66, lenPct: 90, side: 'right', marked: false },
+        { num: '4', note: 'F4', freq: 349.23, lenPct: 80, side: 'right', marked: true },
+        { num: '6', note: 'A4', freq: 440.00, lenPct: 72, side: 'right', marked: false },
+        { num: '1*', note: 'C5', freq: 523.25, lenPct: 64, side: 'right', marked: false },
+        { num: '3*', note: 'E5', freq: 659.25, lenPct: 56, side: 'right', marked: false }
+      ],
+      '17': [
+        { num: '2**', note: 'D6', freq: 1174.66, lenPct: 48, side: 'left', marked: false },
+        { num: '7*', note: 'B5', freq: 987.77, lenPct: 54, side: 'left', marked: false },
+        { num: '5*', note: 'G5', freq: 783.99, lenPct: 60, side: 'left', marked: true },
+        { num: '3*', note: 'E5', freq: 659.25, lenPct: 66, side: 'left', marked: false },
+        { num: '1*', note: 'C5', freq: 523.25, lenPct: 72, side: 'left', marked: false },
+        { num: '6', note: 'A4', freq: 440.00, lenPct: 78, side: 'left', marked: true },
+        { num: '4', note: 'F4', freq: 349.23, lenPct: 84, side: 'left', marked: false },
+        { num: '2', note: 'D4', freq: 293.66, lenPct: 90, side: 'left', marked: false },
+        { num: '1', note: 'C4', freq: 261.63, lenPct: 98, side: 'left', marked: true, center: true },
+        { num: '3', note: 'E4', freq: 329.63, lenPct: 90, side: 'right', marked: false },
+        { num: '5', note: 'G4', freq: 392.00, lenPct: 84, side: 'right', marked: false },
+        { num: '7', note: 'B4', freq: 493.88, lenPct: 78, side: 'right', marked: true },
+        { num: '2*', note: 'D5', freq: 587.33, lenPct: 72, side: 'right', marked: false },
+        { num: '4*', note: 'F5', freq: 698.46, lenPct: 66, side: 'right', marked: false },
+        { num: '6*', note: 'A5', freq: 880.00, lenPct: 60, side: 'right', marked: true },
+        { num: '1**', note: 'C6', freq: 1046.50, lenPct: 54, side: 'right', marked: false },
+        { num: '3**', note: 'E6', freq: 1318.51, lenPct: 48, side: 'right', marked: false }
+      ],
+      '21': [
+        { num: '2**', note: 'D6', freq: 1174.66, lenPct: 44, side: 'left', marked: false },
+        { num: '7*', note: 'B5', freq: 987.77, lenPct: 49, side: 'left', marked: false },
+        { num: '5*', note: 'G5', freq: 783.99, lenPct: 54, side: 'left', marked: true },
+        { num: '3*', note: 'E5', freq: 659.25, lenPct: 59, side: 'left', marked: false },
+        { num: '1*', note: 'C5', freq: 523.25, lenPct: 64, side: 'left', marked: false },
+        { num: '6', note: 'A4', freq: 440.00, lenPct: 70, side: 'left', marked: true },
+        { num: '4', note: 'F4', freq: 349.23, lenPct: 76, side: 'left', marked: false },
+        { num: '2', note: 'D4', freq: 293.66, lenPct: 82, side: 'left', marked: false },
+        { num: '7,', note: 'B3', freq: 246.94, lenPct: 88, side: 'left', marked: false },
+        { num: '5,', note: 'G3', freq: 196.00, lenPct: 94, side: 'left', marked: false },
+        { num: '4,', note: 'F3', freq: 174.61, lenPct: 98, side: 'left', marked: true, center: true },
+        { num: '6,', note: 'A3', freq: 220.00, lenPct: 94, side: 'right', marked: false },
+        { num: '1', note: 'C4', freq: 261.63, lenPct: 88, side: 'right', marked: true },
+        { num: '3', note: 'E4', freq: 329.63, lenPct: 82, side: 'right', marked: false },
+        { num: '5', note: 'G4', freq: 392.00, lenPct: 76, side: 'right', marked: false },
+        { num: '7', note: 'B4', freq: 493.88, lenPct: 70, side: 'right', marked: true },
+        { num: '2*', note: 'D5', freq: 587.33, lenPct: 64, side: 'right', marked: false },
+        { num: '4*', note: 'F5', freq: 698.46, lenPct: 59, side: 'right', marked: false },
+        { num: '6*', note: 'A5', freq: 880.00, lenPct: 54, side: 'right', marked: true },
+        { num: '1**', note: 'C6', freq: 1046.50, lenPct: 49, side: 'right', marked: false },
+        { num: '3**', note: 'E6', freq: 1318.51, lenPct: 44, side: 'right', marked: false }
+      ]
+    };
+
+    const ALL_NOTES_MAP = {
+      "4,": "F3", "5,": "G3", "6,": "A3", "7,": "B3",
+      "1": "C4", "2": "D4", "3": "E4", "4": "F4", "5": "G4", "6": "A4", "7": "B4",
+      "1'": "C5", "2'": "D5", "3'": "E5", "4'": "F5", "5'": "G5", "6'": "A5", "7'": "B5",
+      "1*": "C5", "2*": "D5", "3*": "E5", "4*": "F5", "5*": "G5", "6*": "A5", "7*": "B5",
+      "1''": "C6", "2''": "D6", "3''": "E6",
+      "1**": "C6", "2**": "D6", "3**": "E6",
+      "F3": "F3", "G3": "G3", "A3": "A3", "B3": "B3",
+      "C4": "C4", "D4": "D4", "E4": "E4", "F4": "F4", "G4": "G4", "A4": "A4", "B4": "B4",
+      "C5": "C5", "D5": "D5", "E5": "E5", "F5": "F5", "G5": "G5", "A5": "A5", "B5": "B5",
+      "C6": "C6", "D6": "D6", "E6": "E6"
+    };
+
+    const DEFAULT_SONGS = [
+      { id: "asa-branca", title: "Asa Branca", artist: "Luiz Gonzaga", origin: "nacional", genre: "Forro", year: 1947, difficulty: "Facil", bpm: 112, notes: "1:0.5 2:0.5 3:1 5:1 5:1 3:1 4:1 4:1.5 -:0.5 1:0.5 2:0.5 3:1 5:1 5:1 4:1 3:2 -:0.5 1:0.5 1:0.5 2:0.5 3:1 5:1 -:0.5 5:0.5 4:0.5 3:0.5 1:1 4:1 -:0.5 4:0.5 3:0.5 2:0.5 2:1 3:1 2:1 2:1 1:2" },
+      { id: "parabens", title: "Parabens pra Voce", artist: "Tradicional", origin: "internacional", genre: "Popular", year: 1893, difficulty: "Facil", bpm: 108, notes: "1:0.75 1:0.25 2:1 1:1 4:1 3:2 1:0.75 1:0.25 2:1 1:1 5:1 4:2 1:0.75 1:0.25 1':1 6:1 4:1 3:1 2:2 6:0.75 6:0.25 6:1 4:1 5:1 4:2" },
+      { id: "twinkle", title: "Brilha Brilha Estrelinha", artist: "Tradicional", origin: "internacional", genre: "Popular", year: 1806, difficulty: "Facil", bpm: 96, notes: "1:1 1:1 5:1 5:1 6:1 6:1 5:2 4:1 4:1 3:1 3:1 2:1 2:1 1:2 5:1 5:1 4:1 4:1 3:1 3:1 2:2 5:1 5:1 4:1 4:1 3:1 3:1 2:2 1:1 1:1 5:1 5:1 6:1 6:1 5:2 4:1 4:1 3:1 3:1 2:1 2:1 1:2" },
+      { id: "ode-to-joy", title: "Oda a Alegria", artist: "Beethoven", origin: "internacional", genre: "Classica", year: 1824, difficulty: "Facil", bpm: 112, notes: "3:1 3:1 4:1 5:1 5:1 4:1 3:1 2:1 1:1 1:1 2:1 3:1 3:1.5 2:0.5 2:2 3:1 3:1 4:1 5:1 5:1 4:1 3:1 2:1 1:1 1:1 2:1 3:1 2:1.5 1:0.5 1:2" },
+      { id: "fur-elise", title: "Fur Elise", artist: "Beethoven", origin: "internacional", genre: "Classica", year: 1810, difficulty: "Media", bpm: 124, notes: "3':0.5 2':0.5 3':0.5 2':0.5 3':0.5 7:0.5 2':0.5 1':0.5 6:1.5 1:0.5 3:0.5 6:0.5 7:1.5 3:0.5 5:0.5 7:0.5 1':1.5 3:0.5 3':0.5 2':0.5 3':0.5 2':0.5 3':0.5 7:0.5 2':0.5 1':0.5 6:1.5" },
+      { id: "silent-night", title: "Noite Feliz", artist: "Franz Gruber", origin: "internacional", genre: "Natal", year: 1818, difficulty: "Facil", bpm: 76, notes: "5:1.5 6:0.5 5:1 3:2.5 5:1.5 6:0.5 5:1 3:2.5 2':2 2':1 7:2.5 1':2 1':1 5:2.5 6:2 6:1 1':1.5 7:0.5 6:1 5:1.5 6:0.5 5:1 3:2.5" },
+      { id: "jingle-bells", title: "Jingle Bells", artist: "James Pierpont", origin: "internacional", genre: "Natal", year: 1857, difficulty: "Facil", bpm: 120, notes: "3:1 3:1 3:2 3:1 3:1 3:2 3:1 5:1 1:1.5 2:0.5 3:3 -:1 4:1 4:1 4:1.5 4:0.5 4:1 3:1 3:1 3:0.5 3:0.5 3:1 2:1 2:1 3:1 2:2 5:2" },
+      { id: "my-heart", title: "My Heart Will Go On", artist: "Celine Dion", origin: "internacional", genre: "Trilha", year: 1997, difficulty: "Facil", bpm: 96, notes: "1:1.5 1:0.5 1:1 1:1 7:1 1:2 1:1 7:1 1:2 2:1 3:2 2:2 1:1.5 1:0.5 1:1 1:1 7:1 1:2 1:1 5:3" },
+      { id: "zeldas-lullaby", title: "Zelda's Lullaby", artist: "Koji Kondo", origin: "internacional", genre: "Games", year: 1998, difficulty: "Facil", bpm: 82, notes: "7:2 2':1 6:2 5:0.5 6:0.5 7:2 2':1 6:3 7:2 2':1 6':2 5':1 2':2 1':0.5 7:0.5 6:2" },
+      { id: "song-of-storms", title: "Song of Storms", artist: "Koji Kondo", origin: "internacional", genre: "Games", year: 1998, difficulty: "Media", bpm: 144, notes: "2:0.5 4:0.5 2':2 2:0.5 4:0.5 2':2 3':1.5 4':0.5 3':0.5 4':0.5 3':0.5 1':0.5 6:2 6:1 2:1 4:0.5 5:0.5 6:2.5 6:1 2:1 4:0.5 5:0.5 3:2.5" },
+      { id: "canon-in-d", title: "Canon in D", artist: "Pachelbel", origin: "internacional", genre: "Classica", year: 1680, difficulty: "Media", bpm: 76, notes: "3':1 2':1 1':1 7:1 6:1 5:1 6:1 7:1 1':1 7:1 6:1 5:1 4:1 3:1 4:1 5:1 1:0.5 3:0.5 5:0.5 1':0.5 7:0.5 5:0.5 2':0.5 7:0.5 6:0.5 3:0.5 1':0.5 6:0.5" },
+      { id: "imagine", title: "Imagine", artist: "John Lennon", origin: "internacional", genre: "Pop", year: 1971, difficulty: "Facil", bpm: 76, notes: "3:0.5 5:0.5 3:0.5 5:0.5 3:0.5 5:0.5 6:1 5:1 4:0.5 6:0.5 4:0.5 6:0.5 4:0.5 6:0.5 7:1 6:1 3:0.5 5:0.5 3:0.5 5:0.5 3:0.5 5:0.5 6:1 5:1" },
+      { id: "hallelujah", title: "Hallelujah", artist: "Leonard Cohen", origin: "internacional", genre: "Folk", year: 1984, difficulty: "Facil", bpm: 84, notes: "3:0.5 5:1 5:0.5 5:1 5:0.5 6:0.5 6:0.5 6:1.5 3:0.5 5:1 5:0.5 5:1 5:0.5 6:0.5 6:0.5 6:1.5 5:0.5 6:1 6:0.5 6:1 6:0.5 6:1 5:0.5 4:0.5 5:0.5 5:1.5" },
+      { id: "amazing-grace", title: "Amazing Grace", artist: "John Newton", origin: "internacional", genre: "Gospel", year: 1779, difficulty: "Facil", bpm: 72, notes: "5:1 1':2 3':0.5 1':0.5 3':2 2':1 1':2 6:1 5:2 5:1 1':2 3':0.5 1':0.5 3':2 2':1 5':3" },
+      { id: "garota-ipanema", title: "Garota de Ipanema", artist: "Tom Jobim", origin: "nacional", genre: "Bossa Nova", year: 1962, difficulty: "Media", bpm: 118, notes: "5:1 3:1.5 3:0.5 2:1 5:1 3:0.5 3:1 3:0.5 2:1 5:1 3:1.5 3:0.5 2:1 5:1 3:0.5 3:1 3:0.5 2:1 4:1 2:1.5 2:0.5 1:1 3:1 1:0.5 1:1 7:0.5 2:1 1:2" },
+      { id: "aquarela", title: "Aquarela", artist: "Toquinho", origin: "nacional", genre: "MPB", year: 1983, difficulty: "Facil", bpm: 102, notes: "1:0.5 3:0.5 5:1 5:0.5 6:0.5 5:1 3:1 1:0.5 3:0.5 5:1 5:0.5 4:0.5 3:1 2:1 2:0.5 4:0.5 6:1 6:0.5 5:0.5 4:1 3:1 1:0.5 2:0.5 3:0.5 4:0.5 5:1 3:1 1:2" },
+      { id: "cai-cai-balao", title: "Cai Cai Balao", artist: "Tradicional", origin: "nacional", genre: "Folclore", year: 1920, difficulty: "Facil", bpm: 108, notes: "5:1 5:1 4:1 3:1 5:1 5:1 4:1 3:1 5:1 6:1 5:1 4:1 3:1 2:1 1:2 1:1 2:1 3:1 4:1 2:1 3:1 4:1 5:1 5:1 6:1 5:1 4:1 3:1 2:1 1:2" },
+      { id: "ciranda", title: "Ciranda Cirandinha", artist: "Tradicional", origin: "nacional", genre: "Folclore", year: 1900, difficulty: "Facil", bpm: 100, notes: "1:1 3:1 5:1 5:1 5:1 4:1 3:2 2:1 4:1 6:1 6:1 6:1 5:1 4:2 3:1 5:1 1':1 1':1 7:1 6:1 5:2 4:1 3:1 2:1 4:1 3:1 2:1 1:2" },
+      { id: "marcha-soldado", title: "Marcha Soldado", artist: "Tradicional", origin: "nacional", genre: "Folclore", year: 1900, difficulty: "Facil", bpm: 112, notes: "5:0.5 5:0.5 3:1 1:1 1:1 3:1 5:1 5:1 5:2 4:1 4:1 4:1 2:1 2:1 2:1 1:1 3:1 5:2 3:1 1:1 1:2" },
+      { id: "cravo-rosa", title: "O Cravo e a Rosa", artist: "Tradicional", origin: "nacional", genre: "Folclore", year: 1900, difficulty: "Facil", bpm: 104, notes: "5:1 5:1 3:1 5:1 6:1 5:1 4:2 4:1 4:1 2:1 4:1 5:1 4:1 3:2 3:1 3:1 1:1 3:1 4:1 3:1 2:2 2:1 3:1 4:1 5:1 4:1 3:1 2:1 1:2" },
+      { id: "sunshine", title: "You Are My Sunshine", artist: "Jimmie Davis", origin: "internacional", genre: "Country", year: 1939, difficulty: "Facil", bpm: 108, notes: "5:0.5 1:0.5 2:0.5 3:1.5 3:1 3:0.5 2:0.5 3:0.5 1:1.5 1:1 1:0.5 2:0.5 3:0.5 4:1.5 6:1 6:0.5 5:0.5 4:0.5 3:2" },
+      { id: "let-it-be", title: "Let It Be", artist: "The Beatles", origin: "internacional", genre: "Pop", year: 1970, difficulty: "Facil", bpm: 72, notes: "5:0.5 5:0.5 5:1 5:0.5 6:0.5 5:1 3:1 5:0.5 6:0.5 1':1 1':0.5 1':0.5 7:0.5 6:0.5 5:1.5 3:0.5 2:0.5 1:0.5 2:0.5 3:0.5 2:0.5 1:2" },
+      { id: "stand-by-me", title: "Stand by Me", artist: "Ben E. King", origin: "internacional", genre: "Soul", year: 1961, difficulty: "Facil", bpm: 118, notes: "1:0.5 3:0.5 5:1.5 5:0.5 3:1 1:1 1:0.5 2:0.5 3:1.5 3:0.5 2:1 1:1 1:0.5 3:0.5 2:1.5 2:0.5 1:1 1:2" },
+      { id: "fly-me", title: "Fly Me to the Moon", artist: "Frank Sinatra", origin: "internacional", genre: "Jazz", year: 1954, difficulty: "Media", bpm: 116, notes: "1':1 7:0.5 6:0.5 5:0.5 4:1 5:0.5 6:0.5 1':1 7:0.5 6:0.5 5:0.5 4:0.5 3:2 6:1 5:0.5 4:0.5 3:0.5 2:1 3:0.5 4:0.5 6:1 5:0.5 4:0.5 3:0.5 2:0.5 1:2" },
+      { id: "hedwigs", title: "Hedwig's Theme", artist: "John Williams", origin: "internacional", genre: "Trilha", year: 2001, difficulty: "Media", bpm: 108, notes: "7:1 3':1.5 5':0.5 4':1 3':2 7':1 6':2.5 4':2.5 3':1.5 5':0.5 4':1 2':2 4':1 7:3" }
+    ];
+
+    const STORAGE_FAVS = 'tinyflow_favs_v1';
+    const STORAGE_CUSTOM = 'tinyflow_custom_v1';
+    const STORAGE_THEME = 'tinyflow_theme_v1';
+    const STORAGE_MODEL = 'tinyflow_model_v1';
+    const STORAGE_CAL = 'tinyflow_cal_v1';
+
+    let favorites = JSON.parse(localStorage.getItem(STORAGE_FAVS) || '[]');
+    let customSongs = JSON.parse(localStorage.getItem(STORAGE_CUSTOM) || '[]');
+    let allSongs = [...DEFAULT_SONGS, ...customSongs];
+
+    let currentModelKey = localStorage.getItem(STORAGE_MODEL) || '17';
+    let TINES = [];
+    let noteToIdx = {};
+    let tineMetrics = [];
+
+    let activeOrigin = 'todas';
+    let currentSong = null;
+    let chartNotes = [];
+    let chartSteps = [];
+    let totalDuration = 10;
+    let beatSec = 0.6;
+
+    let guideMode = 'scroll';
+    let labelMode = 'num';
+    let audioGuide = true;
+    let metronomeEnabled = false;
+    let useCountdown = true;
+    let repeatSong = false;
+
+    let isPlaying = false;
+    let isCountingDown = false;
+    let songTime = 0;
+    let lastFrameTime = 0;
+    let lastMetronomeBeat = -1;
+    let speedMultiplier = 1.0;
+    let lookaheadSec = 2.8;
+    let currentStepIdx = 0;
+    let loopA = null;
+    let loopB = null;
+
+    let wakeLock = null;
+    let audioCtx = null;
+
+    const canvas = document.getElementById('guideCanvas');
+    const ctx = canvas.getContext('2d');
+
+    function initAudio() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playKalimbaTone(freq, dur = 0.65) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc2.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+      osc2.frequency.setValueAtTime(freq * 2, now);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.28, now + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + dur);
+      osc.connect(gain);
+      const g2 = audioCtx.createGain();
+      g2.gain.value = 0.08;
+      osc2.connect(g2);
+      g2.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc2.start(now);
+      osc.stop(now + dur + 0.05);
+      osc2.stop(now + dur + 0.05);
+    }
+
+    function playClick(accent = false) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.frequency.value = accent ? 1050 : 720;
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.06);
+    }
+
+    async function requestWakeLock() {
+      try {
+        if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen');
+      } catch (e) {}
+    }
+
+    function releaseWakeLock() {
+      if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
+    }
+
+    function getThumbColor(side) {
+      return getComputedStyle(document.documentElement)
+        .getPropertyValue(side === 'left' ? '--thumb-left' : '--thumb-right')
+        .trim() || (side === 'left' ? '#38bdf8' : '#fbbf24');
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopMic();
+      if (!document.hidden) { if (isPlaying) requestWakeLock(); return; }
+      if (isPlaying || isCountingDown) {
+        isPlaying = false; isCountingDown = false;
+        document.getElementById('countdownOverlay').classList.add('hidden');
+        releaseWakeLock(); updatePlayButton();
+      }
+    });
+
+    function esc(v) { return String(v).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`); }
+
+    function init() {
+      const savedTheme = localStorage.getItem(STORAGE_THEME) || 'amber';
+      setTheme(savedTheme, false);
+      setKalimbaModel(currentModelKey, false);
+      loadKalimbaScale();
+      renderSongLibrary();
+      updateHomeBadge();
+
+      window.addEventListener('resize', () => {
+        if (!document.getElementById('guideScreen').classList.contains('hidden')) resizeCanvas();
+      });
+
+      const stageEl = document.getElementById('stage');
+      if (typeof ResizeObserver !== 'undefined' && stageEl) {
+        new ResizeObserver(() => {
+          if (!document.getElementById('guideScreen').classList.contains('hidden')) resizeCanvas();
+        }).observe(stageEl);
+      }
+
+      lastFrameTime = performance.now();
+      requestAnimationFrame(renderLoop);
+    }
+
+    function updateKalimbaScale(save = true) {
+      const w = document.getElementById('widthSlider').value;
+      const h = document.getElementById('heightSlider').value;
+      const ox = document.getElementById('offsetSlider').value;
+      const tineBar = document.getElementById('tineBar');
+      tineBar.style.width = `${w}%`;
+      tineBar.style.height = `calc(clamp(98px, 16dvh, 145px) * ${h / 100})`;
+      tineBar.style.transform = `translateX(${ox}px)`;
+      document.getElementById('widthValue').textContent = `${w}%`;
+      document.getElementById('heightValue').textContent = `${h}%`;
+      document.getElementById('offsetValue').textContent = `${ox}px`;
+      if (save) localStorage.setItem(STORAGE_CAL, JSON.stringify({ w, h, ox }));
+      requestAnimationFrame(measureTines);
+    }
+
+    function loadKalimbaScale() {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_CAL) || 'null');
+      if (!saved) return;
+      document.getElementById('widthSlider').value = saved.w;
+      document.getElementById('heightSlider').value = saved.h;
+      document.getElementById('offsetSlider').value = saved.ox;
+      updateKalimbaScale(false);
+    }
+
+    function setTheme(themeName, save = true) {
+      if (themeName === 'amber') document.documentElement.removeAttribute('data-theme');
+      else document.documentElement.setAttribute('data-theme', themeName);
+      ['themeSelect', 'homeThemeSelect'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = themeName;
+      });
+      if (save) localStorage.setItem(STORAGE_THEME, themeName);
+    }
+    function syncThemeSelect(v) { setTheme(v, true); }
+    function syncModelSelect(v) { setKalimbaModel(v, true); }
+
+    function setKalimbaModel(modelKey, save = true) {
+      if (!KALIMBA_MODELS[modelKey]) modelKey = '17';
+      currentModelKey = modelKey;
+      if (save) localStorage.setItem(STORAGE_MODEL, modelKey);
+      ['modelSelect', 'homeModelSelect'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = modelKey;
+      });
+      document.getElementById('modelSubtitle').textContent = MODEL_LABELS[modelKey];
+      TINES = KALIMBA_MODELS[modelKey].map((t, idx) => ({ ...t, idx }));
+      noteToIdx = {};
+      TINES.forEach(t => { noteToIdx[t.note] = t.idx; });
+      renderTineBar();
+      if (currentSong && !document.getElementById('guideScreen').classList.contains('hidden')) restartSong();
+    }
+
+    function renderTineBar() {
+      const bar = document.getElementById('tineBar');
+      bar.innerHTML = TINES.map(t => {
+        const glow = getThumbColor(t.side);
+        const cls = `kalimba-tine flex-1 flex flex-col items-center justify-end pb-2 cursor-pointer ${t.marked ? 'marked' : ''} ${t.center ? 'center-tine' : ''}`;
+        const label = labelMode === 'letter' ? t.note : labelMode === 'both' ? `${t.num}<br><span class="text-[8px] opacity-75">${t.note}</span>` : t.num;
+        return `<div id="pad-${t.idx}" class="${cls}" style="height:${t.lenPct}%; --tine-glow:${glow};" onpointerdown="onTineTap(${t.idx})"><span class="text-[9px] sm:text-[11px] font-black leading-tight text-center ${t.marked || t.center ? 'text-white' : 'text-slate-900'}">${label}</span></div>`;
+      }).join('');
+      requestAnimationFrame(measureTines);
+    }
+
+    function onTineTap(idx) {
+      initAudio();
+      lightPad(idx, 200);
+      playKalimbaTone(TINES[idx].freq, 0.7);
+      practiceTap(idx);
+    }
+
+    let stepHits = new Set();
+    function practiceTap(idx) {
+      if (guideMode !== 'step' || !chartSteps.length) return;
+      if (document.getElementById('guideScreen').classList.contains('hidden')) return;
+      const need = chartSteps[currentStepIdx].indices;
+      const hint = document.getElementById('stepHintBanner');
+      if (!need.includes(idx)) { hint.textContent = 'Quase! Toque a tecla contornada'; return; }
+      stepHits.add(idx);
+      if (!need.every(i => stepHits.has(i))) return;
+      const last = currentStepIdx === chartSteps.length - 1;
+      currentStepIdx = (currentStepIdx + 1) % chartSteps.length;
+      songTime = chartSteps[currentStepIdx].time;
+      stepHits.clear();
+      if (last) lessonDone();
+      hint.textContent = last ? 'Música completa! Recomeçando' : 'Isso!';
+      updateProgress(); updateNextNoteBar();
+    }
+    function markTargets() {
+      const need = guideMode === 'step' && chartSteps[currentStepIdx] ? chartSteps[currentStepIdx].indices : [];
+      TINES.forEach(t => document.getElementById(`pad-${t.idx}`)?.classList.toggle('target', need.includes(t.idx)));
+    }
+
+    function measureTines() {
+      const stageRect = document.getElementById('stage').getBoundingClientRect();
+      if (stageRect.width === 0) return;
+      tineMetrics = TINES.map(t => {
+        const el = document.getElementById(`pad-${t.idx}`);
+        if (!el) return { x: 0, w: stageRect.width / TINES.length };
+        const r = el.getBoundingClientRect();
+        return { x: r.left - stageRect.left, w: r.width };
+      });
+    }
+
+    function buildChart(bpm, input) {
+      const bSec = 60 / bpm;
+      let t = 0.6;
+      const notes = [];
+      const steps = [];
+
+      if (Array.isArray(input)) {
+        for (const item of input) {
+          const d = item.d || 1;
+          if (!item.n) { t += d * bSec; continue; }
+          const arr = Array.isArray(item.n) ? item.n : [item.n];
+          const indices = arr.map(n => noteToIdx[n]).filter(i => i !== undefined);
+          if (indices.length > 0) {
+            steps.push({ time: t, indices });
+            indices.forEach(idx => notes.push({ time: t, tineIdx: idx, played: false }));
+          }
+          t += d * bSec;
+        }
+      } else {
+        const tokens = String(input).match(/\([^)]+\)(?::[0-9.]+)?|[^\s]+/g) || [];
+        for (const tok of tokens) {
+          const parts = tok.split(':');
+          const rawNote = parts[0];
+          const dur = parts[1] ? parseFloat(parts[1]) || 1 : 1;
+          if (rawNote === '-' || rawNote === '.') { t += dur * bSec; continue; }
+          let noteNames = [];
+          if (rawNote.startsWith('(') && rawNote.endsWith(')')) {
+            noteNames = rawNote.slice(1, -1).split(/\s+/).map(s => ALL_NOTES_MAP[s]).filter(Boolean);
+          } else if (ALL_NOTES_MAP[rawNote]) {
+            noteNames = [ALL_NOTES_MAP[rawNote]];
+          }
+          const indices = noteNames.map(n => noteToIdx[n]).filter(i => i !== undefined);
+          if (indices.length > 0) {
+            steps.push({ time: t, indices });
+            indices.forEach(idx => notes.push({ time: t, tineIdx: idx, played: false }));
+          }
+          t += dur * bSec;
+        }
+      }
+      const wanted = Array.isArray(input) ? [] : (String(input).match(/[^\s():]+(?::[0-9.]+)?/g) || []).map(x => x.split(':')[0]).filter(x => x !== '-' && x !== '.');
+      const missing = wanted.filter(x => noteToIdx[ALL_NOTES_MAP[x]] === undefined).length;
+      return { missing, notes, steps, totalDuration: t + 0.8, beatSec: bSec };
+    }
+
+    function openMenuFromHome() {
+      document.getElementById('homeScreen').classList.add('hidden');
+      document.getElementById('menuScreen').classList.remove('hidden');
+      renderSongLibrary();
+    }
+    function backToHome() {
+      document.getElementById('menuScreen').classList.add('hidden');
+      document.getElementById('homeScreen').classList.remove('hidden');
+      updateHomeBadge();
+    }
+    function backToMenu() {
+      stopMic();
+      isPlaying = false; isCountingDown = false; releaseWakeLock();
+      document.getElementById('guideScreen').classList.add('hidden');
+      document.getElementById('menuScreen').classList.remove('hidden');
+    }
+    function updateHomeBadge() {
+      document.getElementById('homeSongBadge').textContent = `${allSongs.length} músicas reais`;
+    }
+
+    function setOriginFilter(origin) {
+      activeOrigin = origin;
+      document.querySelectorAll('.origin-tab').forEach(btn => {
+        const active = btn.dataset.origin === origin;
+        btn.className = active
+          ? 'origin-tab shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold accent-bg transition'
+          : 'origin-tab shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-slate-800/80 text-slate-300 border border-slate-700 transition';
+      });
+      renderSongLibrary();
+    }
+
+    function toggleFavorite(e, songId) {
+      e.stopPropagation();
+      favorites = favorites.includes(songId) ? favorites.filter(id => id !== songId) : [...favorites, songId];
+      localStorage.setItem(STORAGE_FAVS, JSON.stringify(favorites));
+      renderSongLibrary();
+    }
+
+    function renderSongLibrary() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const filtered = allSongs.filter(s => {
+        if (activeOrigin === 'favoritas' && !favorites.includes(s.id)) return false;
+        if ((activeOrigin === 'nacional' || activeOrigin === 'internacional') && s.origin !== activeOrigin) return false;
+        if (q && !(s.title.toLowerCase().includes(q) || s.artist.toLowerCase().includes(q))) return false;
+        return true;
+      });
+      document.getElementById('songCountLabel').textContent = `${filtered.length} músicas`;
+      const listEl = document.getElementById('songList');
+      listEl.innerHTML = filtered.map(s => {
+        const isFav = favorites.includes(s.id);
+        const badge = s.origin === 'nacional' ? 'BR' : 'INTL';
+        return `
+          <div onclick="openSong('${s.id}')" class="app-card rounded-2xl p-3.5 flex flex-col gap-2 cursor-pointer hover:brightness-110 transition">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">${badge}</span>
+                  <div class="text-sm font-extrabold text-white truncate">${esc(s.title)}</div>
+                </div>
+                <div class="text-xs text-slate-400 truncate mt-0.5">${esc(s.artist)} • ${esc(s.year)}</div>
+              </div>
+              <button onclick="toggleFavorite(event, '${s.id}')" class="p-1.5 rounded-lg bg-slate-800/70 shrink-0 text-lg leading-none ${isFav ? 'accent-text' : 'text-slate-400'}">${isFav ? '★' : '☆'}</button>
+              ${String(s.id).startsWith('custom_') ? `<button onclick="editSong(event, '${s.id}')" class="text-xs text-slate-300">Editar</button><button onclick="deleteSong(event, '${s.id}')" class="text-xs text-rose-400">Apagar</button>` : ''}
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-slate-400">
+              <span>${esc(s.genre)} • ${esc(s.difficulty)}</span>
+              <span class="font-mono font-bold">${esc(s.bpm)} BPM</span>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function openSong(songId) {
+      const song = allSongs.find(s => s.id === songId) || LESSONS.find(s => s.id === songId);
+      if (!song) return;
+      currentSong = song;
+      stopMic(); fillSections();
+      document.getElementById('menuScreen').classList.add('hidden');
+      document.getElementById('guideScreen').classList.remove('hidden');
+      document.getElementById('activeSongTitle').textContent = song.title;
+      document.getElementById('activeSongDiff').textContent = song.difficulty;
+      document.getElementById('activeSongMeta').textContent = `${song.bpm} BPM`;
+      document.getElementById('songEndOverlay').classList.add('hidden');
+      clearLoop();
+      restartSong();
+      const miss = buildChart(song.bpm, song.seq || song.notes).missing;
+      if (miss) document.getElementById('activeSongMeta').textContent = `${song.bpm} BPM, ${miss} notas fora desta kalimba`;
+      requestAnimationFrame(() => { resizeCanvas(); measureTines(); drawStage(); });
+    }
+
+    function toggleRepeatSong() { setRepeatSong(!repeatSong); }
+    function setRepeatSong(val) {
+      repeatSong = val;
+      document.getElementById('toggleRepeat').checked = val;
+      const btn = document.getElementById('btnRepeatToggle');
+      btn.className = val
+        ? 'p-2 rounded-xl accent-bg border border-transparent transition'
+        : 'p-2 rounded-xl bg-slate-800/80 text-slate-300 border border-slate-700/70 transition';
+    }
+    function repeatCurrentSongNow() {
+      document.getElementById('songEndOverlay').classList.add('hidden');
+      restartSong();
+      isPlaying = true;
+      lastFrameTime = performance.now();
+      requestWakeLock();
+      updatePlayButton();
+    }
+    function playNextSong() {
+      const idx = allSongs.findIndex(s => s.id === currentSong?.id);
+      const next = allSongs[(idx + 1) % allSongs.length];
+      openSong(next.id);
+      isPlaying = true;
+      lastFrameTime = performance.now();
+      requestWakeLock();
+      updatePlayButton();
+    }
+
+    function lightPad(idx, ms = 220) {
+      const el = document.getElementById(`pad-${idx}`);
+      if (!el) return;
+      el.classList.add('lit');
+      clearTimeout(el._litTimer);
+      el._litTimer = setTimeout(() => el.classList.remove('lit'), ms);
+    }
+
+    function resizeCanvas() {
+      const stage = document.getElementById('stage');
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = stage.clientWidth * dpr;
+      canvas.height = stage.clientHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      measureTines();
+    }
+
+    function restartSong() {
+      if (!currentSong) return;
+      isPlaying = false; isCountingDown = false; songTime = 0; lastMetronomeBeat = -1; currentStepIdx = 0; countdownId++; stepHits.clear();
+      const built = buildChart(currentSong.bpm, currentSong.seq || currentSong.notes);
+      chartNotes = built.notes; chartSteps = built.steps; totalDuration = built.totalDuration; beatSec = built.beatSec;
+      document.getElementById('songEndOverlay').classList.add('hidden');
+      document.getElementById('countdownOverlay').classList.add('hidden');
+      releaseWakeLock();
+      updatePlayButton();
+      updateProgress();
+      updateNextNoteBar();
+    }
+
+    function togglePlay() {
+      initAudio();
+      if (guideMode === 'step') {
+        if (chartSteps.length > 0) {
+          songTime = chartSteps[currentStepIdx].time;
+          chartSteps[currentStepIdx].indices.forEach(idx => { lightPad(idx, 300); if (audioGuide) playKalimbaTone(TINES[idx].freq, 0.72); });
+        }
+        return;
+      }
+      if (isCountingDown) return;
+      if (isPlaying) {
+        isPlaying = false; releaseWakeLock(); updatePlayButton();
+      } else {
+        if (songTime >= totalDuration) restartSong();
+        if (useCountdown && songTime === 0) startCountdown();
+        else { isPlaying = true; lastFrameTime = performance.now(); requestWakeLock(); updatePlayButton(); }
+      }
+    }
+
+    let countdownId = 0;
+    function startCountdown() {
+      const myId = ++countdownId;
+      isCountingDown = true; requestWakeLock();
+      const overlay = document.getElementById('countdownOverlay');
+      const numEl = document.getElementById('countdownNumber');
+      overlay.classList.remove('hidden');
+      let count = 3;
+      const tick = () => {
+        if (!isCountingDown || myId !== countdownId) return;
+        numEl.textContent = count;
+        numEl.classList.remove('count-pop'); void numEl.offsetWidth; numEl.classList.add('count-pop');
+        playClick(count === 1);
+        if (count === 1) {
+          setTimeout(() => {
+            if (!isCountingDown || myId !== countdownId) return;
+            overlay.classList.add('hidden'); isCountingDown = false; isPlaying = true;
+            lastFrameTime = performance.now(); updatePlayButton();
+          }, 800);
+        } else { count--; setTimeout(tick, 850); }
+      };
+      tick();
+    }
+
+    function updatePlayButton() {
+      const text = document.getElementById('playText');
+      const icon = document.getElementById('playIcon');
+      if (guideMode === 'step') { text.textContent = 'Ouvir'; return; }
+      if (isPlaying) { text.textContent = 'Pausar'; icon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>'; }
+      else { text.textContent = songTime > 0 ? 'Continuar' : 'Tocar'; icon.innerHTML = '<path d="M8 5v14l11-7z"/>'; }
+    }
+
+    function setGuideMode(mode) {
+      guideMode = mode;
+      document.getElementById('btnModeScroll').className = mode === 'scroll' ? 'py-2 rounded-lg font-bold accent-bg' : 'py-2 rounded-lg font-bold text-slate-300';
+      document.getElementById('btnModeStep').className = mode === 'step' ? 'py-2 rounded-lg font-bold accent-bg' : 'py-2 rounded-lg font-bold text-slate-300';
+      document.getElementById('stepHintBanner').classList.toggle('hidden', mode !== 'step');
+      document.getElementById('stepTapZone').classList.toggle('hidden', mode !== 'step');
+      restartSong();
+    }
+
+    function advanceStep() {
+      if (guideMode !== 'step' || chartSteps.length === 0) return;
+      initAudio();
+      chartSteps[currentStepIdx].indices.forEach(idx => { lightPad(idx, 300); if (audioGuide) playKalimbaTone(TINES[idx].freq, 0.72); });
+      stepHits.clear();
+      currentStepIdx = (currentStepIdx + 1) % chartSteps.length;
+      songTime = chartSteps[currentStepIdx].time;
+      updateProgress(); updateNextNoteBar();
+    }
+
+    function setLabelMode(m) {
+      labelMode = m;
+      ['num','letter','both'].forEach(k => {
+        const id = k === 'num' ? 'btnLabelNum' : k === 'letter' ? 'btnLabelLetter' : 'btnLabelBoth';
+        document.getElementById(id).className = m === k ? 'py-2 rounded-lg font-bold accent-bg' : 'py-2 rounded-lg font-bold text-slate-300';
+      });
+      renderTineBar();
+      updateNextNoteBar();
+    }
+
+    function setSpeed(val) {
+      speedMultiplier = val;
+      document.querySelectorAll('.speed-btn').forEach(btn => {
+        btn.className = parseFloat(btn.dataset.speed) === val ? 'speed-btn py-2 rounded-lg font-bold accent-bg' : 'speed-btn py-2 rounded-lg font-bold text-slate-300';
+      });
+    }
+
+    function updateLookahead(val) {
+      lookaheadSec = parseFloat(val);
+      document.getElementById('zoomValue').textContent = lookaheadSec <= 2.2 ? 'Curto' : lookaheadSec >= 3.6 ? 'Longo' : 'Medio';
+    }
+
+    function toggleDrawer(forceState) {
+      const d = document.getElementById('controlsDrawer');
+      if (typeof forceState === 'boolean') d.classList.toggle('collapsed', !forceState);
+      else d.classList.toggle('collapsed');
+    }
+
+    function setLoopPoint(which) {
+      if (which === 'A') { loopA = songTime; if (loopB !== null && loopB <= loopA) loopB = null; }
+      else { if (loopA === null) loopA = 0; if (songTime > loopA + 0.5) loopB = songTime; }
+      updateLoopUI();
+    }
+    function clearLoop() { loopA = null; loopB = null; updateLoopUI(); }
+    function updateLoopUI() {
+      const s = document.getElementById('loopStatus');
+      const r = document.getElementById('loopRegionBar');
+      if (loopA !== null && loopB !== null) {
+        s.textContent = `${loopA.toFixed(1)}s - ${loopB.toFixed(1)}s`;
+        r.classList.remove('hidden'); r.style.left = `${(loopA / totalDuration) * 100}%`; r.style.width = `${((loopB - loopA) / totalDuration) * 100}%`;
+      } else { s.textContent = loopA !== null ? `A: ${loopA.toFixed(1)}s` : 'Loop A-B desativado'; r.classList.add('hidden'); }
+    }
+
+    function updateProgress() {
+      document.getElementById('progressBar').style.width = `${Math.min(100, Math.max(0, (songTime / totalDuration) * 100))}%`;
+    }
+
+    function updateNextNoteBar() {
+      markTargets();
+      const next = chartNotes.find(n => !n.played && n.time >= songTime - 0.05);
+      const valEl = document.getElementById('nextNoteValue');
+      const thEl = document.getElementById('nextNoteThumb');
+      if (!next) { valEl.textContent = '--'; thEl.textContent = '-'; return; }
+      const t = TINES[next.tineIdx];
+      valEl.textContent = labelMode === 'letter' ? t.note : t.num;
+      thEl.textContent = t.side === 'left' ? 'ESQ' : 'DIR';
+    }
+
+    function renderLoop(now) {
+      const dt = Math.min((now - lastFrameTime) / 1000, 0.1);
+      lastFrameTime = now;
+      if (!document.getElementById('guideScreen').classList.contains('hidden')) {
+        if (guideMode === 'scroll' && isPlaying) {
+          songTime += dt * speedMultiplier;
+          if (loopA !== null && loopB !== null && songTime >= loopB) {
+            songTime = loopA;
+            chartNotes.forEach(n => { n.played = n.time < songTime; });
+          }
+          if (metronomeEnabled) {
+            const bIdx = Math.floor(songTime / beatSec);
+            if (bIdx !== lastMetronomeBeat && bIdx >= 0) { lastMetronomeBeat = bIdx; playClick(bIdx % 4 === 0); }
+          }
+          for (const n of chartNotes) {
+            if (!n.played && songTime >= n.time) {
+              n.played = true; lightPad(n.tineIdx, 260);
+              if (audioGuide) playKalimbaTone(TINES[n.tineIdx].freq, 0.72);
+            }
+          }
+          updateProgress();
+          updateNextNoteBar();
+          if (songTime >= totalDuration) {
+            if (repeatSong) {
+              songTime = 0; lastMetronomeBeat = -1;
+              chartNotes.forEach(n => { n.played = false; });
+            } else {
+              isPlaying = false; releaseWakeLock(); updatePlayButton();
+              document.getElementById('songEndSubtitle').textContent = currentSong.title;
+              document.getElementById('songEndOverlay').classList.remove('hidden');
+            }
+          }
+        }
+        drawStage();
+      }
+      requestAnimationFrame(renderLoop);
+    }
+
+    function drawStage() {
+      const stage = document.getElementById('stage');
+      const w = stage.clientWidth;
+      const h = stage.clientHeight;
+      if (w === 0 || h === 0) return;
+      ctx.clearRect(0, 0, w, h);
+      if (tineMetrics.length !== TINES.length) measureTines();
+
+      const hitLineY = h - 18;
+      const colLeft = getThumbColor('left');
+      const colRight = getThumbColor('right');
+
+      for (let i = 0; i < TINES.length; i++) {
+        const t = TINES[i];
+        const m = tineMetrics[i] || { x: (i * w) / TINES.length, w: w / TINES.length };
+        ctx.fillStyle = t.center ? 'rgba(255,255,255,0.08)' : t.marked ? 'rgba(148,163,184,0.08)' : 'rgba(148,163,184,0.025)';
+        ctx.fillRect(m.x, 0, m.w, h);
+        ctx.strokeStyle = t.center ? 'rgba(255,255,255,0.22)' : 'rgba(148,163,184,0.06)';
+        ctx.beginPath(); ctx.moveTo(m.x, 0); ctx.lineTo(m.x, h); ctx.stroke();
+      }
+
+      const noteH = Math.max(28, Math.min(44, (h / lookaheadSec) * 0.32));
+      for (const n of chartNotes) {
+        const timeUntilHit = n.time - songTime;
+        if (timeUntilHit > lookaheadSec || timeUntilHit < -0.18) continue;
+        const y = (1 - timeUntilHit / lookaheadSec) * hitLineY - noteH;
+        const t = TINES[n.tineIdx];
+        const m = tineMetrics[n.tineIdx] || { x: (n.tineIdx * w) / TINES.length, w: w / TINES.length };
+        const x = m.x;
+        const nw = Math.max(9, m.w);
+        const noteColor = t.side === 'left' ? colLeft : colRight;
+        const isAtLine = Math.abs(timeUntilHit) <= 0.1;
+
+        ctx.save();
+        if (isAtLine) { ctx.shadowColor = noteColor; ctx.shadowBlur = 16; }
+        ctx.fillStyle = noteColor;
+        const rad = Math.min(8, nw / 2, noteH / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + rad, y); ctx.arcTo(x + nw, y, x + nw, y + noteH, rad);
+        ctx.arcTo(x + nw, y + noteH, x, y + noteH, rad); ctx.arcTo(x, y + noteH, x, y, rad);
+        ctx.arcTo(x, y, x + nw, y, rad); ctx.closePath(); ctx.fill();
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = '#05070a';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.font = `900 ${Math.max(8, Math.min(13, nw * 0.52))}px Inter, sans-serif`;
+        ctx.fillText(labelMode === 'letter' ? t.note : t.num, x + nw / 2, y + noteH / 2 + 1);
+        ctx.restore();
+      }
+
+      ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#f59e0b';
+      ctx.fillRect(0, hitLineY - 2, w, 4);
+    }
+
+    // Afinador
+    let tunerStream = null, tunerAnalyser = null, tunerRaf = null, tunerActive = false;
+    const NOTE_NAMES = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+    function openTunerModal() { document.getElementById('tunerModal').classList.remove('hidden'); }
+    function closeTunerModal() { stopTuner(); document.getElementById('tunerModal').classList.add('hidden'); }
+    async function toggleTuner() { if (tunerActive) stopTuner(); else await startTuner(); }
+    async function startTuner() {
+      try {
+        initAudio();
+        tunerStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        const src = audioCtx.createMediaStreamSource(tunerStream);
+        tunerAnalyser = audioCtx.createAnalyser(); tunerAnalyser.fftSize = 2048; src.connect(tunerAnalyser);
+        tunerActive = true; document.getElementById('btnTunerToggle').textContent = 'Parar Microfone';
+        document.getElementById('tunerStatus').textContent = 'Ouvindo...'; updateTuner();
+      } catch (e) { document.getElementById('tunerStatus').textContent = 'Permissão negada.'; }
+    }
+    function stopTuner() {
+      tunerActive = false; if (tunerRaf) cancelAnimationFrame(tunerRaf);
+      if (tunerStream) { tunerStream.getTracks().forEach(t => t.stop()); tunerStream = null; }
+      document.getElementById('btnTunerToggle').textContent = 'Iniciar Microfone';
+      document.getElementById('tunerStatus').textContent = 'Microfone desligado';
+    }
+    function autoCorrelate(buf, sr) {
+      let rms = 0; for (let i = 0; i < buf.length; i++) rms += buf[i] * buf[i];
+      if (Math.sqrt(rms / buf.length) < 0.015) return -1;
+      const c = new Array(buf.length).fill(0);
+      for (let i = 0; i < buf.length; i++) for (let j = 0; j < buf.length - i; j++) c[i] += buf[j] * buf[j + i];
+      let d = 0; while (c[d] > c[d + 1]) d++;
+      let maxv = -1, maxp = -1;
+      for (let i = d; i < buf.length; i++) if (c[i] > maxv) { maxv = c[i]; maxp = i; }
+      if (maxp <= 0 || maxp >= buf.length - 1) return -1;
+      const a = c[maxp - 1], b = c[maxp], n = c[maxp + 1];
+      const den = a - 2 * b + n;
+      return sr / (maxp + (den ? 0.5 * (a - n) / den : 0));
+    }
+    function updateTuner() {
+      if (!tunerActive) return;
+      const buf = new Float32Array(tunerAnalyser.fftSize);
+      tunerAnalyser.getFloatTimeDomainData(buf);
+      const freq = autoCorrelate(buf, audioCtx.sampleRate);
+      if (freq > 120 && freq < 1600) {
+        const midi = Math.round(12 * (Math.log(freq / 440) / Math.log(2))) + 69;
+        const target = 440 * Math.pow(2, (midi - 69) / 12);
+        const cents = Math.round(1200 * Math.log2(freq / target));
+        document.getElementById('tunerNote').textContent = `${NOTE_NAMES[midi % 12]}${Math.floor(midi / 12) - 1}`;
+        document.getElementById('tunerFreq').textContent = `${freq.toFixed(1)} Hz`;
+        document.getElementById('tunerIndicator').style.left = `calc(${Math.max(4, Math.min(96, 50 + cents))}% - 8px)`;
+        document.getElementById('tunerStatus').textContent = Math.abs(cents) <= 6 ? 'Afinado' : `${cents > 0 ? '+' : ''}${cents} cents`;
+      }
+      tunerRaf = requestAnimationFrame(updateTuner);
+    }
+
+    // Gravador
+    let mediaRecorder = null, recStream = null, recChunks = [], recInterval = null, recSeconds = 0;
+    function openRecorderModal() { document.getElementById('recorderModal').classList.remove('hidden'); }
+    function closeRecorderModal() { if (mediaRecorder && mediaRecorder.state === 'recording') stopRecording(); document.getElementById('recorderModal').classList.add('hidden'); }
+    async function toggleRecording() { if (mediaRecorder && mediaRecorder.state === 'recording') stopRecording(); else await startRecording(); }
+    async function startRecording() {
+      try {
+        recStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        recChunks = []; mediaRecorder = new MediaRecorder(recStream);
+        mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recChunks.push(e.data); };
+        mediaRecorder.onstop = () => {
+          const url = URL.createObjectURL(new Blob(recChunks, { type: mediaRecorder.mimeType || 'audio/webm' }));
+          document.getElementById('recAudioPlayer').src = url;
+          document.getElementById('recDownloadBtn').href = url;
+          document.getElementById('recDownloadBtn').download = `tinyflow-gravacao.${mediaRecorder.mimeType.includes('mp4') ? 'm4a' : 'webm'}`;
+          document.getElementById('recPlaybackBox').classList.remove('hidden');
+        };
+        mediaRecorder.start(); recSeconds = 0;
+        document.getElementById('recDot').classList.remove('hidden');
+        document.getElementById('recStatus').textContent = 'Gravando...';
+        document.getElementById('btnRecToggle').textContent = 'Parar';
+        recInterval = setInterval(() => {
+          recSeconds++;
+          document.getElementById('recTimer').textContent = `${String(Math.floor(recSeconds / 60)).padStart(2,'0')}:${String(recSeconds % 60).padStart(2,'0')}`;
+        }, 1000);
+      } catch (e) { document.getElementById('recStatus').textContent = 'Permissão negada.'; }
+    }
+    function stopRecording() {
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+      if (recStream) { recStream.getTracks().forEach(t => t.stop()); recStream = null; }
+      clearInterval(recInterval);
+      document.getElementById('recDot').classList.add('hidden');
+      document.getElementById('recStatus').textContent = 'Finalizado';
+      document.getElementById('btnRecToggle').textContent = 'Gravar novamente';
+    }
+
+    // Importar
+    function openTabModal() { editingId = null; ['impTitle','impArtist','impTab'].forEach(i => document.getElementById(i).value = ''); document.getElementById('impError').classList.add('hidden'); document.getElementById('tabModal').classList.remove('hidden'); }
+    function closeTabModal() { document.getElementById('tabModal').classList.add('hidden'); }
+    function importCustomTab() {
+      const title = document.getElementById('impTitle').value.trim() || 'Minha Tablatura';
+      const artist = document.getElementById('impArtist').value.trim() || 'Personalizada';
+      const origin = document.getElementById('impOrigin').value;
+      const difficulty = document.getElementById('impDiff').value;
+      const bpm = Math.max(40, Math.min(220, parseInt(document.getElementById('impBpm').value, 10) || 96));
+      const notes = document.getElementById('impTab').value.trim();
+      section = -1; const check = buildChart(bpm, notes);
+      if (!check.steps.length || check.missing) {
+        const err = document.getElementById('impError');
+        err.textContent = check.missing ? `${check.missing} notas não existem na kalimba selecionada. Revise a tablatura.` : 'Escreva ao menos uma nota, por exemplo: 1:1 5:1';
+        err.classList.remove('hidden'); return;
+      }
+      const song = { id: editingId || 'custom_' + Date.now(), title, artist, origin, genre: 'Importada', year: 2026, difficulty, bpm, notes };
+      customSongs = editingId ? customSongs.map(x => x.id === editingId ? song : x) : [...customSongs, song];
+      localStorage.setItem(STORAGE_CUSTOM, JSON.stringify(customSongs));
+      allSongs = [...DEFAULT_SONGS, ...customSongs];
+      renderSongLibrary(); updateHomeBadge(); closeTabModal(); openSong(song.id);
+    }
+
+    // PWA Service Worker + Atualizacao interna
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').then((reg) => {
+          if (reg.waiting) showUpdateBanner(reg.waiting);
+          reg.addEventListener('updatefound', () => {
+            const newWorker = reg.installing;
+            newWorker.addEventListener('statechange', () => {
+              if (newWorker.state === 'installed' && navigator.serviceWorker.controller) showUpdateBanner(newWorker);
+            });
+          });
+        }).catch(() => {});
+        let refreshing = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (!refreshing) { refreshing = true; window.location.reload(); }
+        });
+      });
+    }
+    function showUpdateBanner(worker) {
+      document.getElementById('updateBanner').classList.remove('hidden');
+      document.getElementById('btnApplyUpdate').onclick = () => worker.postMessage({ type: 'SKIP_WAITING' });
+    }
+
+    window.addEventListener('load', init);
+  </script>
+<script src="./extras.js"></script>
+</body>
+</html>
