@@ -1,8 +1,9 @@
-const CACHE_NAME = 'tinyflow-v6';
+const CACHE_NAME = 'tinyflow-v8';
 const ASSETS = [
   './',
   './index.html',
-  './manifest.json', './extras.js', './tailwind.css',
+  './manifest.json',
+  './tailwind.css',
   './icon-192.png',
   './icon-512.png'
 ];
